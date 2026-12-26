@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>세상 트렌드 5선</title>
+  <title>세상 트렌드 5선 · 미국·중국·한국 신기술과 소비·생활 변화</title>
+  <meta name="description" content="미국·중국·한국의 최신 기술 흐름과 소비·상품·생활 변화를 매주 화·토 한눈에 정리하는 세상 트렌드 아카이브" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="세상 트렌드 5선" />
+  <meta property="og:description" content="미국·중국·한국 신기술과 소비·생활 변화 정리" />
+  <meta property="og:url" content="https://moohan1225-arch.github.io/trend/" />
+  <link rel="canonical" href="https://moohan1225-arch.github.io/trend/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,17 +21,21 @@
       --text: #0F172A;
       --sub: #334155;
       --muted: #64748B;
-      --line: #CBD5E1;
       --us: #2563EB;
       --us-bg: #DBEAFE;
+      --us-title: #EFF6FF;
       --cn: #E11D48;
       --cn-bg: #FFE4E6;
+      --cn-title: #FFF1F2;
       --kr: #059669;
       --kr-bg: #D1FAE5;
+      --kr-title: #ECFDF5;
       --shop: #7C3AED;
       --shop-bg: #EDE9FE;
+      --shop-title: #F5F3FF;
       --life: #0D9488;
       --life-bg: #CCFBF1;
+      --life-title: #F0FDFA;
     }
 
     * { box-sizing: border-box; }
@@ -46,19 +56,14 @@
       padding: 18px 16px 56px;
     }
 
-    /* Vibrant Indigo Hero Header */
+    /* Vibrant Indigo Hero Header (No date on banner) */
     .top-bar {
       background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 55%, #4F46E5 100%);
       color: #FFFFFF;
       border-radius: 18px;
-      padding: 20px 20px;
+      padding: 20px 22px;
       margin-bottom: 16px;
       box-shadow: 0 10px 24px rgba(55, 48, 163, 0.22);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
     }
 
     .top-title {
@@ -70,17 +75,8 @@
 
     .top-sub {
       margin: 4px 0 0;
-      font-size: 13px;
+      font-size: 13.5px;
       color: #C7D2FE;
-    }
-
-    .top-date {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1E1B4B;
-      background: #FDE68A;
-      padding: 6px 12px;
-      border-radius: 999px;
     }
 
     /* Filter Chips & Search */
@@ -88,7 +84,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .filters {
@@ -137,6 +133,13 @@
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
     }
 
+    .issue-date-line {
+      font-size: 13px;
+      font-weight: 700;
+      color: #4338CA;
+      margin: 0 0 10px 4px;
+    }
+
     /* Colorful Accent Cards */
     .cards {
       display: flex;
@@ -150,7 +153,7 @@
       border: 1px solid #E2E8F0;
       border-left: 5px solid var(--us);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px 18px 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
@@ -164,7 +167,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -187,13 +190,22 @@
     .cat-shop { background: var(--shop-bg); color: #6D28D9; }
     .cat-life { background: var(--life-bg); color: #0F766E; }
 
+    /* Tinted Title Box */
     .card-title {
       margin: 0 0 12px;
-      font-size: 17.5px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.4;
       color: #0F172A;
+      padding: 10px 13px;
+      border-radius: 10px;
     }
+
+    .title-us { background: var(--us-title); }
+    .title-cn { background: var(--cn-title); }
+    .title-kr { background: var(--kr-title); }
+    .title-shop { background: var(--shop-title); }
+    .title-life { background: var(--life-title); }
 
     .row {
       display: flex;
@@ -299,11 +311,8 @@
 <body>
   <div class="wrap">
     <header class="top-bar">
-      <div>
-        <h1 class="top-title">🌍 세상 트렌드 5선</h1>
-        <p class="top-sub">미국·중국·한국 신기술과 소비·생활 변화</p>
-      </div>
-      <span class="top-date" id="top-date">2026.12.26 (토)</span>
+      <h1 class="top-title">🌍 세상 트렌드 5선</h1>
+      <p class="top-sub">미국·중국·한국 신기술과 소비·생활 변화</p>
     </header>
 
     <div class="controls">
@@ -318,6 +327,7 @@
       <input class="search-input" id="search-input" type="search" placeholder="키워드 검색 (예: AI, 로봇, 결제)" />
     </div>
 
+    <div class="issue-date-line" id="issue-date-line"></div>
     <main id="main-content" class="cards"></main>
 
     <section>
@@ -328,11 +338,11 @@
 
   <script>
     const CAT_MAP = {
-      '미국 기술': { badge: 'cat-us', border: 'border-us' },
-      '중국 기술': { badge: 'cat-cn', border: 'border-cn' },
-      '한국 플랫폼': { badge: 'cat-kr', border: 'border-kr' },
-      '소비·상품': { badge: 'cat-shop', border: 'border-shop' },
-      '생활·금융': { badge: 'cat-life', border: 'border-life' }
+      '미국 기술': { badge: 'cat-us', border: 'border-us', title: 'title-us' },
+      '중국 기술': { badge: 'cat-cn', border: 'border-cn', title: 'title-cn' },
+      '한국 플랫폼': { badge: 'cat-kr', border: 'border-kr', title: 'title-kr' },
+      '소비·상품': { badge: 'cat-shop', border: 'border-shop', title: 'title-shop' },
+      '생활·금융': { badge: 'cat-life', border: 'border-life', title: 'title-life' }
     };
 
     let state = { data: null, cat: '전체', query: '' };
@@ -353,7 +363,7 @@
     }
 
     function renderCard(item) {
-      const m = CAT_MAP[item.category] || { badge: 'cat-us', border: 'border-us' };
+      const m = CAT_MAP[item.category] || { badge: 'cat-us', border: 'border-us', title: 'title-us' };
       const tags = (item.keywords || []).map(k => `<span class="tag">#${esc(k)}</span>`).join('');
       return `
         <article class="card ${m.border}">
@@ -361,7 +371,7 @@
             <span class="num">${esc(item.no)}.</span>
             <span class="badge ${m.badge}">${esc(item.badge || item.category)}</span>
           </div>
-          <h2 class="card-title">${esc(item.title)}</h2>
+          <h2 class="card-title ${m.title}">${esc(item.title)}</h2>
           <div class="row">
             <p class="item-line"><span class="label label-what">변화</span>${esc(item.what)}</p>
             <p class="item-line"><span class="label label-why">의미</span>${esc(item.why)}</p>
@@ -378,7 +388,7 @@
       const latest = data.issues[0];
       const older = data.issues.slice(1);
 
-      document.getElementById('top-date').textContent = `${latest.date.replace(/-/g, '.')} (${latest.weekday})`;
+      document.getElementById('issue-date-line').textContent = `최신 기준 · ${latest.date.replace(/-/g, '.')} (${latest.weekday})`;
 
       const filtered = latest.items.filter(it => matchItem(it, cat, query));
       document.getElementById('main-content').innerHTML =
