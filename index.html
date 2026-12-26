@@ -9,29 +9,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F3F4F6;
+      --bg-top: #E0E7FF;
+      --bg-bot: #F1F5F9;
       --card: #FFFFFF;
-      --text: #111827;
-      --sub: #4B5563;
-      --muted: #6B7280;
-      --line: #E5E7EB;
-      --blue: #2563EB;
-      --blue-bg: #EFF6FF;
-      --red: #DC2626;
-      --red-bg: #FEF2F2;
-      --green: #16A34A;
-      --green-bg: #F0FDF4;
-      --purple: #7C3AED;
-      --purple-bg: #F5F3FF;
-      --teal: #0D9488;
-      --teal-bg: #F0FDFA;
+      --text: #0F172A;
+      --sub: #334155;
+      --muted: #64748B;
+      --line: #CBD5E1;
+      --us: #2563EB;
+      --us-bg: #DBEAFE;
+      --cn: #E11D48;
+      --cn-bg: #FFE4E6;
+      --kr: #059669;
+      --kr-bg: #D1FAE5;
+      --shop: #7C3AED;
+      --shop-bg: #EDE9FE;
+      --life: #0D9488;
+      --life-bg: #CCFBF1;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 320px, #F8FAFC 100%);
       color: var(--text);
       font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.6;
@@ -41,17 +43,22 @@
     .wrap {
       max-width: 720px;
       margin: 0 auto;
-      padding: 20px 16px 56px;
+      padding: 18px 16px 56px;
     }
 
-    /* Simple Top Header */
+    /* Vibrant Indigo Hero Header */
     .top-bar {
+      background: linear-gradient(135deg, #1E1B4B 0%, #3730A3 55%, #4F46E5 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(55, 48, 163, 0.22);
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
     }
 
     .top-title {
@@ -61,13 +68,18 @@
       letter-spacing: -0.02em;
     }
 
+    .top-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #C7D2FE;
+    }
+
     .top-date {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 5px 11px;
+      font-weight: 700;
+      color: #1E1B4B;
+      background: #FDE68A;
+      padding: 6px 12px;
       border-radius: 999px;
     }
 
@@ -82,57 +94,71 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
 
     .filter-btn {
       appearance: none;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--sub);
-      padding: 6px 12px;
+      border: 1px solid #C7D2FE;
+      background: #FFFFFF;
+      color: #3730A3;
+      padding: 6px 13px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: #EEF2FF;
     }
 
     .filter-btn.active {
-      background: var(--text);
-      border-color: var(--text);
+      background: #3730A3;
+      border-color: #3730A3;
       color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(55, 48, 163, 0.25);
     }
 
     .search-input {
       width: 100%;
       padding: 10px 14px;
-      border: 1px solid var(--line);
+      border: 1px solid #C7D2FE;
       border-radius: 12px;
-      background: var(--card);
+      background: #FFFFFF;
       font-size: 14px;
       color: var(--text);
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--text);
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
     }
 
-    /* Clean Chat-Card Style Stack */
+    /* Colorful Accent Cards */
     .cards {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 32px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid #E2E8F0;
+      border-left: 5px solid var(--us);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
+
+    .card.border-us { border-left-color: var(--us); }
+    .card.border-cn { border-left-color: var(--cn); }
+    .card.border-kr { border-left-color: var(--kr); }
+    .card.border-shop { border-left-color: var(--shop); }
+    .card.border-life { border-left-color: var(--life); }
 
     .card-head {
       display: flex;
@@ -151,27 +177,28 @@
     .badge {
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 8px;
     }
 
-    .cat-us { background: var(--blue-bg); color: var(--blue); }
-    .cat-cn { background: var(--red-bg); color: var(--red); }
-    .cat-kr { background: var(--green-bg); color: var(--green); }
-    .cat-shop { background: var(--purple-bg); color: var(--purple); }
-    .cat-life { background: var(--teal-bg); color: var(--teal); }
+    .cat-us { background: var(--us-bg); color: #1D4ED8; }
+    .cat-cn { background: var(--cn-bg); color: #BE123C; }
+    .cat-kr { background: var(--kr-bg); color: #047857; }
+    .cat-shop { background: var(--shop-bg); color: #6D28D9; }
+    .cat-life { background: var(--life-bg); color: #0F766E; }
 
     .card-title {
       margin: 0 0 12px;
-      font-size: 17px;
+      font-size: 17.5px;
       font-weight: 700;
       line-height: 1.4;
+      color: #0F172A;
     }
 
     .row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .item-line {
@@ -184,11 +211,19 @@
       display: inline-block;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text);
-      background: #F3F4F6;
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 6px;
-      margin-right: 6px;
+      margin-right: 7px;
+    }
+
+    .label-what {
+      background: #E0F2FE;
+      color: #0369A1;
+    }
+
+    .label-why {
+      background: #FEF3C7;
+      color: #B45309;
     }
 
     .tags {
@@ -200,10 +235,10 @@
 
     .tag {
       font-size: 12px;
-      color: var(--muted);
-      background: #F9FAFB;
-      border: 1px solid var(--line);
-      padding: 2px 8px;
+      font-weight: 600;
+      color: #4338CA;
+      background: #EEF2FF;
+      padding: 2px 9px;
       border-radius: 6px;
     }
 
@@ -211,13 +246,13 @@
     .archive-head {
       font-size: 15px;
       font-weight: 700;
-      color: var(--sub);
+      color: #3730A3;
       margin: 0 0 10px;
     }
 
     .archive-empty {
-      background: var(--card);
-      border: 1px dashed var(--line);
+      background: #FFFFFF;
+      border: 1px dashed #A5B4FC;
       border-radius: 14px;
       padding: 18px;
       text-align: center;
@@ -227,7 +262,7 @@
 
     details.arch {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid #C7D2FE;
       border-radius: 14px;
       margin-bottom: 10px;
     }
@@ -241,6 +276,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: #1E1B4B;
     }
 
     details.arch summary::-webkit-details-marker { display: none; }
@@ -251,7 +287,7 @@
 
     .empty-state {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px solid #E2E8F0;
       border-radius: 14px;
       padding: 28px;
       text-align: center;
@@ -263,7 +299,10 @@
 <body>
   <div class="wrap">
     <header class="top-bar">
-      <h1 class="top-title">🌍 세상 트렌드 5선</h1>
+      <div>
+        <h1 class="top-title">🌍 세상 트렌드 5선</h1>
+        <p class="top-sub">미국·중국·한국 신기술과 소비·생활 변화</p>
+      </div>
       <span class="top-date" id="top-date">2026.12.26 (토)</span>
     </header>
 
@@ -282,18 +321,18 @@
     <main id="main-content" class="cards"></main>
 
     <section>
-      <h2 class="archive-head">지난 기록</h2>
+      <h2 class="archive-head">📚 지난 기록</h2>
       <div id="archive-list"></div>
     </section>
   </div>
 
   <script>
-    const CAT_CLASS = {
-      '미국 기술': 'cat-us',
-      '중국 기술': 'cat-cn',
-      '한국 플랫폼': 'cat-kr',
-      '소비·상품': 'cat-shop',
-      '생활·금융': 'cat-life'
+    const CAT_MAP = {
+      '미국 기술': { badge: 'cat-us', border: 'border-us' },
+      '중국 기술': { badge: 'cat-cn', border: 'border-cn' },
+      '한국 플랫폼': { badge: 'cat-kr', border: 'border-kr' },
+      '소비·상품': { badge: 'cat-shop', border: 'border-shop' },
+      '생활·금융': { badge: 'cat-life', border: 'border-life' }
     };
 
     let state = { data: null, cat: '전체', query: '' };
@@ -314,18 +353,18 @@
     }
 
     function renderCard(item) {
-      const cls = CAT_CLASS[item.category] || 'cat-us';
+      const m = CAT_MAP[item.category] || { badge: 'cat-us', border: 'border-us' };
       const tags = (item.keywords || []).map(k => `<span class="tag">#${esc(k)}</span>`).join('');
       return `
-        <article class="card">
+        <article class="card ${m.border}">
           <div class="card-head">
             <span class="num">${esc(item.no)}.</span>
-            <span class="badge ${cls}">${esc(item.badge || item.category)}</span>
+            <span class="badge ${m.badge}">${esc(item.badge || item.category)}</span>
           </div>
           <h2 class="card-title">${esc(item.title)}</h2>
           <div class="row">
-            <p class="item-line"><span class="label">변화</span>${esc(item.what)}</p>
-            <p class="item-line"><span class="label">의미</span>${esc(item.why)}</p>
+            <p class="item-line"><span class="label label-what">변화</span>${esc(item.what)}</p>
+            <p class="item-line"><span class="label label-why">의미</span>${esc(item.why)}</p>
           </div>
           <div class="tags">${tags}</div>
         </article>
@@ -355,7 +394,7 @@
             <details class="arch">
               <summary>
                 <span>${esc(iss.date.replace(/-/g, '.'))} (${esc(iss.weekday)})</span>
-                <span style="font-size:12px;font-weight:500;color:var(--muted);">${items.length}개</span>
+                <span style="font-size:12px;font-weight:600;color:var(--muted);">${items.length}개</span>
               </summary>
               <div class="arch-body">
                 <div class="cards" style="margin-bottom:0;">
