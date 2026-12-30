@@ -320,9 +320,9 @@
         <button class="filter-btn active" data-cat="전체">전체</button>
         <button class="filter-btn" data-cat="미국 기술">🇺🇸 미국</button>
         <button class="filter-btn" data-cat="중국 기술">🇨🇳 중국</button>
-        <button class="filter-btn" data-cat="한국 플랫폼">🇰🇷 한국</button>
+        <button class="filter-btn" data-cat="한국">🇰🇷 한국</button>
         <button class="filter-btn" data-cat="소비·상품">🛍️ 소비·상품</button>
-        <button class="filter-btn" data-cat="생활·금융">💳 생활·금융</button>
+        <button class="filter-btn" data-cat="생활">💳 생활</button>
       </div>
       <input class="search-input" id="search-input" type="search" placeholder="키워드 검색 (예: AI, 로봇, 결제)" />
     </div>
@@ -341,8 +341,15 @@
       '미국 기술': { badge: 'cat-us', border: 'border-us', title: 'title-us' },
       '중국 기술': { badge: 'cat-cn', border: 'border-cn', title: 'title-cn' },
       '한국 플랫폼': { badge: 'cat-kr', border: 'border-kr', title: 'title-kr' },
+      '한국 기술': { badge: 'cat-kr', border: 'border-kr', title: 'title-kr' },
       '소비·상품': { badge: 'cat-shop', border: 'border-shop', title: 'title-shop' },
-      '생활·금융': { badge: 'cat-life', border: 'border-life', title: 'title-life' }
+      '생활·금융': { badge: 'cat-life', border: 'border-life', title: 'title-life' },
+      '생활·외식': { badge: 'cat-life', border: 'border-life', title: 'title-life' }
+    };
+
+    const CAT_GROUPS = {
+      '한국': ['한국 플랫폼', '한국 기술'],
+      '생활': ['생활·금융', '생활·외식']
     };
 
     let state = { data: null, cat: '전체', query: '' };
@@ -356,7 +363,10 @@
     }
 
     function matchItem(item, cat, q) {
-      if (cat !== '전체' && item.category !== cat) return false;
+      if (cat !== '전체') {
+        const allowed = CAT_GROUPS[cat] || [cat];
+        if (!allowed.includes(item.category)) return false;
+      }
       if (!q) return true;
       const hay = [item.title, item.what, item.why, item.category, ...(item.keywords || [])].join(' ').toLowerCase();
       return hay.includes(q.toLowerCase());
