@@ -848,7 +848,7 @@
 
     // 유입 경로·페이지별 분포 — Worker가 아직 그 필드를 안 주면(구버전) “아직 집계 전”으로 표시한다.
     var REF_LABELS={direct:'직접 방문',google:'구글',youtube:'유튜브',naver:'네이버',instagram:'인스타그램',x:'X (트위터)',kakao_daum:'카카오·다음',other:'기타 미분류'};
-    var PAGE_LABELS={main:'세상 트렌드 메인',other:'기타'};
+    var PAGE_LABELS={main:'트렌드 메인',other:'기타'};
     var DIST_MAX=6;
     function isBucketMap(o){ return !!o&&typeof o==='object'&&!Array.isArray(o); }
     function bucketLabel(k,labels){
