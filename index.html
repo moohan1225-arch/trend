@@ -343,6 +343,287 @@
       color: var(--muted);
       font-size: 14px;
     }
+
+    /* ── 푸터 · 숨은 관리자 버튼 ── */
+    .site-foot {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #E2E8F0;
+    }
+
+    .f-ver {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .f-ver .f-dot {
+      display: inline-block;
+      padding: 5px 6px;
+      line-height: 1;
+      cursor: default;
+      color: #CBD5E1;
+    }
+
+    .f-ver .f-adm {
+      appearance: none;
+      background: none;
+      border: 1px solid #CBD5E1;
+      color: #94A3B8;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: auto;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .f-ver .f-adm:hover,
+    .f-ver .f-adm:focus-visible {
+      color: #475569;
+      border-color: #94A3B8;
+      background: #F1F5F9;
+    }
+
+    /* ── 숨은 관리자 모드 — 관리자 키가 이 브라우저에 있을 때만 JS가 패널을 만든다(일반 방문자 화면에는 아무것도 없음) ── */
+    .adm {
+      margin-bottom: 16px;
+      background: #FFFFFF;
+      border: 1px solid #C7D2FE;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(55, 48, 163, 0.08);
+      padding: 15px 18px 13px;
+    }
+
+    .adm-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .adm-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
+      background: #3730A3;
+      border-radius: 999px;
+      padding: 3px 8px;
+    }
+
+    .adm-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: #1E1B4B; }
+    .adm-actions { margin-left: auto; display: flex; gap: 6px; }
+
+    .adm-btn {
+      appearance: none;
+      border: 1px solid #C7D2FE;
+      background: #FFFFFF;
+      color: #3730A3;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .adm-btn:hover { background: #EEF2FF; }
+    .adm-btn.primary { background: #4F46E5; border-color: #4F46E5; color: #FFFFFF; }
+    .adm-btn.primary:hover { filter: brightness(1.06); }
+    .adm-btn[disabled] { opacity: 0.55; cursor: default; }
+
+    .adm-nums { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+    .adm-num {
+      flex: 1 1 140px;
+      min-width: 120px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 10px 14px 9px;
+    }
+
+    .adm-num span { display: block; font-size: 11px; color: #64748B; font-weight: 600; }
+
+    .adm-num b {
+      display: block;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #0F172A;
+    }
+
+    .adm-num b em {
+      font-style: normal;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748B;
+      margin-left: 3px;
+    }
+
+    .adm-trend { margin-top: 12px; }
+
+    .adm-trend-t {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748B;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .adm-bars { display: flex; align-items: stretch; gap: 6px; height: 86px; }
+    .adm-col { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+
+    .adm-col b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.2;
+    }
+
+    .adm-colwrap { flex: 1 1 auto; width: 100%; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+    .adm-bar { width: 70%; max-width: 28px; border-radius: 4px 4px 2px 2px; background: #E2E8F0; min-height: 2px; }
+    .adm-col.today .adm-bar { background: #4F46E5; }
+    .adm-col.today b { color: #4F46E5; }
+
+    .adm-col span {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 9.5px;
+      color: #64748B;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .adm-foot {
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px 12px;
+      flex-wrap: wrap;
+    }
+
+    .adm-err { color: #DC2626; font-size: 11.5px; margin-top: 6px; }
+    .adm-dist { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+
+    .adm-sub {
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 11px;
+      padding: 10px 13px 10px;
+      min-width: 0;
+    }
+
+    .adm-sub-t {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #64748B;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .adm-sub-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .adm-sub-col { min-width: 0; }
+    .adm-sub-col h4 { margin: 0 0 5px; font-size: 10.5px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
+    .adm-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .adm-row {
+      display: grid;
+      grid-template-columns: minmax(0, 72px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+
+    .adm-row-l { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #334155; font-weight: 600; }
+    .adm-row-track { display: block; height: 6px; border-radius: 3px; background: #E2E8F0; overflow: hidden; }
+    .adm-row-track i { display: block; height: 100%; border-radius: 3px; background: #4F46E5; }
+
+    .adm-row-v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .adm-empty { font-size: 10.5px; color: #64748B; }
+
+    .adm-ov {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(15, 23, 42, 0.5);
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .adm-ov[hidden] { display: none; }
+
+    .adm-dlg {
+      width: 100%;
+      max-width: 390px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.5);
+      padding: 20px 20px 17px;
+    }
+
+    .adm-dlg h3 { margin: 0; font-size: 16px; font-weight: 800; color: #0F172A; }
+    .adm-dlg p { margin: 6px 0 0; font-size: 12.3px; color: #64748B; line-height: 1.6; }
+
+    .adm-dlg input {
+      width: 100%;
+      margin-top: 13px;
+      padding: 11px 12px;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      background: #F8FAFC;
+      color: #0F172A;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .adm-dlg input:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16); }
+    .adm-dlg .adm-err { min-height: 17px; margin-top: 7px; }
+    .adm-dlg-actions { display: flex; justify-content: flex-end; gap: 7px; margin-top: 6px; }
+
+    @media (max-width: 560px) {
+      .adm { padding: 14px 14px 12px; }
+      .adm-actions { margin-left: 0; width: 100%; }
+      .adm-bars { gap: 4px; height: 78px; }
+      .adm-col span { font-size: 8.5px; }
+      .adm-dist { grid-template-columns: 1fr; }
+      .adm-row { grid-template-columns: minmax(0, 84px) minmax(0, 1fr) auto; }
+    }
   </style>
 </head>
 <body>
@@ -371,6 +652,10 @@
       <h2 class="archive-head">📚 지난 기록</h2>
       <div id="archive-list"></div>
     </section>
+
+    <footer class="site-foot">
+      <p class="f-ver"><span>© 2026 세상 트렌드</span><span class="f-dot" aria-hidden="true">·</span><span>v1.0</span><button type="button" class="f-adm" id="admBtn" aria-label="관리자 모드">관리자</button></p>
+    </footer>
   </div>
 
   <script>
@@ -496,6 +781,334 @@
       .catch(() => {
         document.getElementById('main-content').innerHTML = '<div class="empty-state">데이터를 불러오지 못했습니다.</div>';
       });
+  </script>
+
+  <!-- 방문 기록 — 하루 한 번, 조용히 Worker에 익명 방문을 알린다(화면 표시 없음, 실패해도 무시).
+       유입 경로는 document.referrer, 페이지는 경로+해시만 보내고 Worker는 도메인·페이지 구분 버킷만 익명 저장한다(원문 URL·IP·UA 저장 안 함).
+       같은 오리진(moohan1225-arch.github.io)의 주식 홈페이지 관리자 키가 저장돼 있으면 이 브라우저도 관리자 본인으로 보고 집계에서 뺀다. -->
+  <script>
+  (function(){
+    try{
+      // 외부 방문자만 집계 — 관리자 본인 브라우저·자동화/검증 브라우저·?nocount=1 접속은 제외
+      if(/[?&]nocount=1(?:&|$)/.test(location.search)) return;
+      try{
+        if(localStorage.getItem('trend_stats_admin_key')||localStorage.getItem('trend_stats_is_admin')==='1') return;
+        if(localStorage.getItem('stock_stats_admin_key')||localStorage.getItem('stock_stats_is_admin')==='1') return;
+      }catch(e){}
+      if(navigator.webdriver===true) return;
+      if(/HeadlessChrome/i.test(navigator.userAgent||'')) return;
+      var VISIT_URL='https://stock-market-proxy.moohan1225.workers.dev/visit?site=trend';
+      var kst=new Date(Date.now()+9*3600*1000);
+      var today=kst.toISOString().slice(0,10);
+      var last=null;
+      try{last=localStorage.getItem('trend_visit_day');}catch(e){}
+      if(last===today) return;
+      var ref=''; try{ ref=document.referrer||''; }catch(e){}
+      var page=''; try{ page=location.pathname+location.hash; }catch(e){}
+      fetch(VISIT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ref:ref,page:page}),keepalive:true})
+        .then(function(res){ if(res.ok){ try{localStorage.setItem('trend_visit_day',today);}catch(e){} } })
+        .catch(function(){});
+    }catch(e){}
+  })();
+  </script>
+
+  <!-- 숨은 관리자 모드 — 방문자 통계(비공개). 키 값은 이 파일·저장소에 없고, 이 브라우저 localStorage(trend_stats_admin_key)에만 저장된다.
+       진입: 푸터 '관리자' 버튼, 주소 끝 #admin / ?admin=1. 키는 password 입력창으로만 받는다.
+       통계는 stock-market-proxy Worker 의 trend 네임스페이스(?site=trend)만 읽어 주식 홈페이지 집계와 섞지 않는다. -->
+  <script>
+  (function(){
+    var STATS_URL='https://stock-market-proxy.moohan1225.workers.dev/stats?site=trend';
+    var STORE_KEY='trend_stats_admin_key';
+    var ADMIN_FLAG='trend_stats_is_admin';
+    var panel=null, modal=null, data=null, loading=false;
+
+    function getKey(){ try{return localStorage.getItem(STORE_KEY)||'';}catch(e){return '';} }
+    function saveKey(k){ try{localStorage.setItem(STORE_KEY,k);localStorage.setItem(ADMIN_FLAG,'1');}catch(e){} }
+    function dropKey(){ try{localStorage.removeItem(STORE_KEY);}catch(e){} }
+    function fmtNum(n){ try{return Number(n).toLocaleString('ko-KR');}catch(e){return String(n);} }
+
+    function fetchStats(key){
+      return fetch(STATS_URL,{headers:{'Authorization':'Bearer '+key},cache:'no-store'})
+        .then(function(res){
+          if(res.status===401||res.status===403) return {status:'bad'};
+          if(!res.ok) return {status:'error',code:res.status};
+          return res.json().then(function(d){
+            if(!d||typeof d.today_visitors!=='number'||typeof d.total_visitors!=='number'||!Array.isArray(d.daily_history)) return {status:'error',code:res.status};
+            return {status:'ok',data:d};
+          });
+        })
+        .catch(function(){ return {status:'neterr'}; });
+    }
+
+    function setNum(id,n){
+      if(!panel) return;
+      var el=panel.querySelector('#'+id);
+      if(el) el.innerHTML=fmtNum(n)+'<em>명</em>';
+    }
+
+    // 유입 경로·페이지별 분포 — Worker가 아직 그 필드를 안 주면(구버전) “아직 집계 전”으로 표시한다.
+    var REF_LABELS={direct:'직접 방문',google:'구글',youtube:'유튜브',naver:'네이버',instagram:'인스타그램',x:'X (트위터)',kakao_daum:'카카오·다음',other:'기타 미분류'};
+    var PAGE_LABELS={main:'세상 트렌드 메인',other:'기타'};
+    var DIST_MAX=6;
+    function isBucketMap(o){ return !!o&&typeof o==='object'&&!Array.isArray(o); }
+    function bucketLabel(k,labels){
+      if(labels[k]) return labels[k];
+      if(k.indexOf('other:')===0) return '기타 · '+k.slice(6);
+      return k==='other'?'기타':String(k);
+    }
+    function renderDist(id,map,labels){
+      if(!panel) return;
+      var el=panel.querySelector('#'+id);
+      if(!el) return;
+      el.innerHTML='';
+      function empty(){ var s=document.createElement('span'); s.className='adm-empty'; s.textContent='아직 집계 전'; el.appendChild(s); }
+      if(!isBucketMap(map)){ empty(); return; }
+      var keys=Object.keys(map).filter(function(k){ return Number(map[k])>0; });
+      if(!keys.length){ empty(); return; }
+      keys.sort(function(a,b){ var d=Number(map[b])-Number(map[a]); if(d) return d; return a<b?-1:a>b?1:0; });
+      var total=0; keys.forEach(function(k){ total+=Number(map[k]); });
+      keys.slice(0,DIST_MAX).forEach(function(k){
+        var v=Number(map[k]);
+        var pct=total>0?Math.round(v/total*100):0;
+        var row=document.createElement('div'); row.className='adm-row';
+        var lab=document.createElement('span'); lab.className='adm-row-l'; var name=bucketLabel(k,labels); lab.textContent=name; lab.title=name;
+        var track=document.createElement('span'); track.className='adm-row-track';
+        var fill=document.createElement('i'); fill.style.width=Math.max(3,pct)+'%'; track.appendChild(fill);
+        var val=document.createElement('b'); val.className='adm-row-v'; val.textContent=fmtNum(v)+' · '+pct+'%';
+        row.appendChild(lab); row.appendChild(track); row.appendChild(val);
+        el.appendChild(row);
+      });
+      if(keys.length>DIST_MAX){ var more=document.createElement('span'); more.className='adm-empty'; more.textContent='그 외 '+(keys.length-DIST_MAX)+'개 버킷'; el.appendChild(more); }
+    }
+
+    function renderData(){
+      if(!panel||!data) return;
+      var d=data;
+      setNum('admToday',d.today_visitors);
+      setNum('admTotal',d.total_visitors);
+      var hist=(d.daily_history||[]).slice(0,7).slice().reverse();
+      var week=0; hist.forEach(function(x){ week+=Number(x.visitors)||0; });
+      setNum('admWeek',week);
+      var bars=panel.querySelector('#admBars');
+      if(bars){
+        bars.innerHTML='';
+        var max=0; hist.forEach(function(x){ var v=Number(x.visitors)||0; if(v>max) max=v; });
+        hist.forEach(function(x,i){
+          var v=Number(x.visitors)||0;
+          var col=document.createElement('div');
+          col.className='adm-col'+(i===hist.length-1?' today':'');
+          var b=document.createElement('b'); b.textContent=String(v);
+          var wrap=document.createElement('div'); wrap.className='adm-colwrap';
+          var bar=document.createElement('div'); bar.className='adm-bar';
+          bar.style.height=(!v?'2px':(max>0?Math.max(4,Math.round(v/max*100))+'%':'2px'));
+          wrap.appendChild(bar);
+          var lab=document.createElement('span');
+          var p=String(x.date||'').split('-');
+          lab.textContent=(p.length===3?p[1]+'/'+p[2]:String(x.date||''));
+          col.appendChild(b); col.appendChild(wrap); col.appendChild(lab);
+          bars.appendChild(col);
+        });
+      }
+      var meta=panel.querySelector('#admTrendMeta');
+      if(meta) meta.textContent='7일 합계 '+fmtNum(week)+'명';
+      renderDist('admRefToday',d.today_referrers,REF_LABELS);
+      renderDist('admRefTotal',d.total_referrers,REF_LABELS);
+      renderDist('admPageToday',d.today_pages,PAGE_LABELS);
+      renderDist('admPageTotal',d.total_pages,PAGE_LABELS);
+      var gen=panel.querySelector('#admGen');
+      if(gen) gen.textContent=d.generated_at?('기준 '+d.generated_at):'';
+      var err=panel.querySelector('#admPanelErr');
+      if(err) err.textContent='';
+    }
+
+    function buildPanel(){
+      if(panel) return panel;
+      panel=document.createElement('section');
+      panel.className='adm';
+      panel.id='adminStats';
+      panel.setAttribute('aria-label','관리자 방문자 통계');
+      panel.innerHTML=
+        '<div class="adm-head">'+
+          '<span class="adm-badge">ADMIN</span>'+
+          '<span class="adm-title">세상 트렌드 방문자 통계</span>'+
+          '<span class="adm-actions">'+
+            '<button type="button" class="adm-btn" id="admRefresh">새로고침</button>'+
+            '<button type="button" class="adm-btn" id="admHide">관리자 숨기기</button>'+
+          '</span>'+
+        '</div>'+
+        '<div class="adm-nums">'+
+          '<div class="adm-num"><span>오늘 방문자</span><b id="admToday">–</b></div>'+
+          '<div class="adm-num"><span>누적 방문자</span><b id="admTotal">–</b></div>'+
+          '<div class="adm-num"><span>최근 7일 합계</span><b id="admWeek">–</b></div>'+
+        '</div>'+
+        '<div class="adm-trend">'+
+          '<div class="adm-trend-t"><span>최근 7일 추이</span><span id="admTrendMeta"></span></div>'+
+          '<div class="adm-bars" id="admBars"></div>'+
+        '</div>'+
+        '<div class="adm-dist">'+
+          '<div class="adm-sub">'+
+            '<div class="adm-sub-t"><span>유입 경로</span><span>도메인 단위 익명 집계</span></div>'+
+            '<div class="adm-sub-cols">'+
+              '<div class="adm-sub-col"><h4>오늘</h4><div class="adm-list" id="admRefToday"></div></div>'+
+              '<div class="adm-sub-col"><h4>누적</h4><div class="adm-list" id="admRefTotal"></div></div>'+
+            '</div>'+
+          '</div>'+
+          '<div class="adm-sub">'+
+            '<div class="adm-sub-t"><span>페이지별 분포</span><span>메인·기타</span></div>'+
+            '<div class="adm-sub-cols">'+
+              '<div class="adm-sub-col"><h4>오늘</h4><div class="adm-list" id="admPageToday"></div></div>'+
+              '<div class="adm-sub-col"><h4>누적</h4><div class="adm-list" id="admPageTotal"></div></div>'+
+            '</div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="adm-foot"><span id="admGen"></span><span>관리자 키가 저장된 이 브라우저에만 보입니다</span></div>'+
+        '<div class="adm-err" id="admPanelErr" role="alert"></div>';
+      var anchor=document.querySelector('.controls');
+      if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(panel,anchor); else document.body.appendChild(panel);
+      panel.querySelector('#admRefresh').addEventListener('click',function(){ loadStats(true); });
+      panel.querySelector('#admHide').addEventListener('click',function(){
+        try{localStorage.setItem(ADMIN_FLAG,'1');}catch(e){}
+        dropKey(); data=null;
+        if(panel&&panel.parentNode) panel.parentNode.removeChild(panel);
+        panel=null;
+      });
+      return panel;
+    }
+
+    function loadStats(userAction){
+      if(!getKey()||loading) return;
+      loading=true;
+      buildPanel();
+      var err=panel.querySelector('#admPanelErr');
+      if(err) err.textContent='';
+      var btn=panel.querySelector('#admRefresh');
+      if(btn){ btn.disabled=true; btn.textContent=userAction?'불러오는 중…':'새로고침'; }
+      fetchStats(getKey()).then(function(r){
+        loading=false;
+        if(btn){ btn.disabled=false; btn.textContent='새로고침'; }
+        if(r.status==='ok'){ data=r.data; renderData(); return; }
+        if(r.status==='bad'){ if(err) err.textContent='키가 맞지 않습니다. “관리자 숨기기” 후 다시 입력하세요.'; return; }
+        if(r.status==='neterr'){ if(err) err.textContent='통계 서버에 연결할 수 없습니다. 잠시 후 새로고침해 주세요.'; return; }
+        if(err) err.textContent='통계를 불러오지 못했습니다'+(r.code?' (HTTP '+r.code+')':'')+'.';
+      });
+    }
+
+    function buildModal(){
+      if(modal) return modal;
+      modal=document.createElement('div');
+      modal.className='adm-ov';
+      modal.id='admModal';
+      modal.hidden=true;
+      modal.setAttribute('role','dialog');
+      modal.setAttribute('aria-modal','true');
+      modal.setAttribute('aria-label','관리자 키 입력');
+      modal.innerHTML=
+        '<div class="adm-dlg">'+
+          '<h3>관리자 모드</h3>'+
+          '<p>방문자 통계를 보려면 관리자 키를 입력하세요. 키는 이 브라우저에만 저장되고 화면에 표시되지 않습니다.</p>'+
+          '<form id="admForm" autocomplete="off" novalidate>'+
+            '<input id="admKeyInput" type="password" placeholder="관리자 키" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="관리자 키">'+
+            '<div class="adm-err" id="admKeyErr" role="alert"></div>'+
+            '<div class="adm-dlg-actions">'+
+              '<button type="button" class="adm-btn" id="admCancel">닫기</button>'+
+              '<button type="submit" class="adm-btn primary" id="admSubmit">확인</button>'+
+            '</div>'+
+          '</form>'+
+        '</div>';
+      document.body.appendChild(modal);
+      var form=modal.querySelector('#admForm');
+      var input=modal.querySelector('#admKeyInput');
+      var err=modal.querySelector('#admKeyErr');
+      var submit=modal.querySelector('#admSubmit');
+      modal.querySelector('#admCancel').addEventListener('click',closeModal);
+      modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+      modal.addEventListener('keydown',function(e){ if(e.key==='Escape') closeModal(); });
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        var key=input.value.trim();
+        if(!key){ err.textContent='키를 입력하세요.'; input.focus(); return; }
+        err.textContent='';
+        submit.disabled=true; submit.textContent='확인 중…';
+        fetchStats(key).then(function(r){
+          submit.disabled=false; submit.textContent='확인';
+          if(r.status==='ok'){
+            saveKey(key);
+            input.value='';
+            closeModal();
+            data=r.data;
+            buildPanel();
+            renderData();
+            var perr=panel.querySelector('#admPanelErr'); if(perr) perr.textContent='';
+            cleanAdminUrl();
+            return;
+          }
+          if(r.status==='bad'){ err.textContent='키가 맞지 않습니다'; input.select(); return; }
+          if(r.status==='neterr'){ err.textContent='서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'; return; }
+          err.textContent='확인에 실패했습니다'+(r.code?' (HTTP '+r.code+')':'')+'.';
+        });
+      });
+      return modal;
+    }
+
+    function openModal(){
+      var m=buildModal();
+      m.hidden=false;
+      var input=m.querySelector('#admKeyInput');
+      var err=m.querySelector('#admKeyErr');
+      if(err) err.textContent='';
+      setTimeout(function(){ try{input.focus();}catch(e){} },30);
+    }
+
+    function closeModal(){
+      if(!modal) return;
+      modal.hidden=true;
+      var input=modal.querySelector('#admKeyInput');
+      if(input) input.value='';
+      var err=modal.querySelector('#admKeyErr');
+      if(err) err.textContent='';
+    }
+
+    function cleanAdminUrl(){
+      try{
+        if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search);
+        if(/[?&]admin=1(?:&|$)/.test(location.search)){
+          var sp=new URLSearchParams(location.search); sp.delete('admin');
+          var qs=sp.toString();
+          history.replaceState(null,'',location.pathname+(qs?'?'+qs:'')+location.hash);
+        }
+      }catch(e){}
+    }
+
+    window.addEventListener('hashchange',function(){ if(location.hash==='#admin') openModal(); });
+
+    var ver=document.querySelector('.f-ver');
+    if(ver){
+      var clicks=[];
+      ver.addEventListener('click',function(){
+        var now=Date.now();
+        clicks=clicks.filter(function(t){ return now-t<2500; });
+        clicks.push(now);
+        if(clicks.length>=3){ clicks=[]; openModal(); }
+      });
+      ver.addEventListener('dblclick',function(){ openModal(); });
+    }
+
+    var admBtn=document.getElementById('admBtn');
+    if(admBtn){
+      admBtn.addEventListener('click',function(e){
+        e.stopPropagation();
+        if(getKey()){
+          loadStats(false);
+          var p=panel||buildPanel();
+          if(p&&p.scrollIntoView){ try{p.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){ p.scrollIntoView(); } }
+        }else openModal();
+      });
+      admBtn.addEventListener('dblclick',function(e){ e.stopPropagation(); });
+    }
+
+    if(location.hash==='#admin'||/[?&]admin=1(?:&|$)/.test(location.search)) openModal();
+    if(getKey()){ try{localStorage.setItem(ADMIN_FLAG,'1');}catch(e){} loadStats(false); }
+  })();
   </script>
 </body>
 </html>
